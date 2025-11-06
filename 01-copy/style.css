@@ -1,0 +1,50 @@
+html, body {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    height: 100%; /* 让 html 和 body 占满整个视口高度 */
+}
+
+body {
+    background-color: black;
+    display: flex; /* 开启 Flex 布局 */
+    justify-content: center; /* 子元素（.contain）水平居中 */
+    align-items: center; /* 子元素（.contain）垂直居中 */
+}
+
+.contain {
+    width: 80%;
+    height: 60vh; /* 容器自身高度为视口的 40% */
+    background-color: red;
+    /* 这里可以去掉 margin: 0 auto，因为 body 的 Flex 已经控制了居中 */
+    display: flex;
+    justify-content: center; /* 内部卡片水平居中 */
+    align-items: center; /* 内部卡片垂直居中 */
+}
+
+.card-group{
+    position: relative;
+    display: flex;
+    flex:1;
+    height: 100%;
+    border: 1px solid black;
+    border-radius: 20px;
+    transform-style: preserve-3d;
+}
+
+.card {
+    position: absolute;
+    top: 0%;
+    backface-visibility: hidden; 
+    height: 100%;
+    width: 100%;
+}
+
+.card-front{
+    background-color: blue;
+}
+
+.card-back{
+    transform: rotateY(180deg);
+    background-color: green;
+}
